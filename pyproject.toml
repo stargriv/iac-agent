@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iac-agent"
+version = "0.1.0"
+description = "GitHub Copilot-powered repository analyzer that generates deployable Terraform."
+readme = "PROMPT.md"
+requires-python = ">=3.11"
+dependencies = [
+  "PyYAML>=6.0.1",
+]
+
+[project.optional-dependencies]
+copilot = [
+  "github-copilot-sdk>=0.2.2",
+]
+
+[project.scripts]
+iac-agent = "iac_agent.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

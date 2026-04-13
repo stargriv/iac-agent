@@ -1,0 +1,42 @@
+repository_name: samples
+repository_path: /Users/hipsis/Development/ai/iac-agent/samples
+summary: samples looks like a api built with python using fastapi.
+primary_language: python
+languages:
+- python
+runtime: python
+framework: fastapi
+service_type: api
+entrypoints:
+- simple_api/app.py
+ports:
+- 8000
+containerized: false
+package_managers:
+- pip
+needs_database: false
+database_engine: null
+selected_modules:
+- name: networking
+  reason: Application workloads and managed databases need a VPC with public and private
+    subnets.
+  source: terraform-aws-modules/vpc/aws
+  version: ~> 5.0
+- name: container_service
+  reason: Service workloads fit an ECS Fargate deployment profile with ECR, ALB, and
+    ECS resources.
+  source: null
+  version: null
+infrastructure_provider: aws
+compute_platform: ecs-fargate
+environment_name: dev
+owner: platform-team
+validation_attempts: 1
+validation_summary: Validation passed with 1 warning(s).
+analysis_mode: heuristic
+analysis_notes:
+- Metadata generated from deterministic repository inspection.
+source_files_considered:
+- simple_api/app.py
+- simple_api/requirements.txt
+application_name: samples
